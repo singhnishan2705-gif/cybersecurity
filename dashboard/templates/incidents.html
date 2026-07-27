@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+
+{% block title %}
+Security Incidents
+{% endblock %}
+
+{% block content %}
+
+<section class="page-header">
+
+    <h2>Security Incidents</h2>
+
+    <p>
+        View incidents created by the CyberShield
+        correlation engine.
+    </p>
+
+</section>
+
+{% if incidents %}
+
+<table class="data-table">
+
+    <thead>
+
+        <tr>
+
+            <th>Incident ID</th>
+
+            <th>Severity</th>
+
+            <th>Rule</th>
+
+            <th>Source IP</th>
+
+            <th>Status</th>
+
+            <th>Created</th>
+
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        {% for incident in incidents %}
+
+        <tr>
+
+            <td>{{ incident.id }}</td>
+
+            <td>
+
+                <span class="severity severity-{{ incident.severity|lower }}">
+
+                    {{ incident.severity }}
+
+                </span>
+
+            </td>
+
+            <td>{{ incident.rule }}</td>
+
+            <td>{{ incident.source_ip }}</td>
+
+            <td>{{ incident.status }}</td>
+
+            <td>{{ incident.created_at }}</td>
+
+        </tr>
+
+        {% endfor %}
+
+    </tbody>
+
+</table>
+
+{% else %}
+
+<div class="empty-state">
+
+    <h3>No Incidents Found</h3>
+
+    <p>
+        No incidents have been generated yet.
+    </p>
+
+</div>
+
+{% endif %}
+
+<div class="page-actions">
+
+    <a href="{{ url_for('dashboard.index') }}" class="button">
+
+        ← Back to Dashboard
+
+    </a>
+
+</div>
+
+{% endblock %}

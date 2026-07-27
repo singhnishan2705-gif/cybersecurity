@@ -1,0 +1,8 @@
+{"timestamp": "2026-07-23T16:27:25.314648", "action": "INCIDENT_LOGGED", "severity": "CRITICAL", "source_ip": "192.168.1.100", "honeypot": "SSH"}
+{"timestamp": "2026-07-23T16:27:25.316650", "action": "NOTIFY_ANALYST", "target": "192.168.1.100", "reason": "[CRITICAL] Incident detected from 192.168.1.100"}
+{"timestamp": "2026-07-23T16:27:25.317651", "action": "BLOCK_IP", "target": "192.168.1.100", "reason": "Critical Incident"}
+{"timestamp": "2026-07-23T16:27:25.318651", "action": "QUARANTINE", "target": "WIN-TEST-PC", "reason": "Host Isolation"}
+{"timestamp": "2026-07-23T16:51:03.303108", "action": "INCIDENT_LOGGED", "severity": "CRITICAL", "source_ip": "192.168.1.100", "honeypot": "SSH"}
+{"timestamp": "2026-07-23T16:51:03.304063", "action": "NOTIFY_ANALYST", "target": "192.168.1.100", "reason": "[CRITICAL] Incident detected from 192.168.1.100"}
+{"timestamp": "2026-07-23T16:51:03.305204", "action": "BLOCK_IP", "target": "192.168.1.100", "reason": "Critical Incident"}
+{"timestamp": "2026-07-23T16:51:03.305204", "action": "QUARANTINE", "target": "WIN-TEST-PC", "reason": "Host Isolation"}

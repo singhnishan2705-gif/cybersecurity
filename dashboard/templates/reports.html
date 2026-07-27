@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+
+{% block title %}
+Security Reports
+{% endblock %}
+
+{% block content %}
+
+<section class="page-header">
+
+    <h2>Security Reports</h2>
+
+    <p>
+        View CyberShield SIEM statistics and export
+        security reports.
+    </p>
+
+</section>
+
+<section class="statistics">
+
+    <div class="card">
+
+        <h3>Total Alerts</h3>
+
+        <h1>{{ report.alerts.total_alerts }}</h1>
+
+    </div>
+
+    <div class="card">
+
+        <h3>Total Incidents</h3>
+
+        <h1>{{ report.incidents.total_incidents }}</h1>
+
+    </div>
+
+    <div class="card">
+
+        <h3>Total Logs</h3>
+
+        <h1>{{ report.logs.total_logs }}</h1>
+
+    </div>
+
+</section>
+
+<section class="report-information">
+
+    <h3>Report Information</h3>
+
+    <table class="data-table">
+
+        <tbody>
+
+            <tr>
+
+                <th>Generated At</th>
+
+                <td>{{ report.generated_at }}</td>
+
+            </tr>
+
+            <tr>
+
+                <th>Alerts</th>
+
+                <td>{{ report.alerts.total_alerts }}</td>
+
+            </tr>
+
+            <tr>
+
+                <th>Incidents</th>
+
+                <td>{{ report.incidents.total_incidents }}</td>
+
+            </tr>
+
+            <tr>
+
+                <th>Log Entries</th>
+
+                <td>{{ report.logs.total_logs }}</td>
+
+            </tr>
+
+        </tbody>
+
+    </table>
+
+</section>
+
+<section class="export-actions">
+
+    <h3>Export Reports</h3>
+
+    <div class="button-group">
+
+        <a href="{{ url_for('dashboard.export_json') }}"
+           class="button">
+
+            Export JSON
+
+        </a>
+
+        <a href="{{ url_for('dashboard.export_csv') }}"
+           class="button">
+
+            Export CSV
+
+        </a>
+
+    </div>
+
+</section>
+
+<div class="page-actions">
+
+    <a href="{{ url_for('dashboard.index') }}"
+       class="button">
+
+        ← Back to Dashboard
+
+    </a>
+
+</div>
+
+{% endblock %}

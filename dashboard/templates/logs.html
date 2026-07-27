@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+
+{% block title %}
+System Logs
+{% endblock %}
+
+{% block content %}
+
+<section class="page-header">
+
+    <h2>System Logs</h2>
+
+    <p>
+        Browse events recorded by the CyberShield
+        SIEM logging system.
+    </p>
+
+</section>
+
+{% if logs %}
+
+<table class="data-table">
+
+    <thead>
+
+        <tr>
+
+            <th>Timestamp</th>
+
+            <th>Category</th>
+
+            <th>Level</th>
+
+            <th>Message</th>
+
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        {% for log in logs %}
+
+        <tr>
+
+            <td>{{ log.timestamp }}</td>
+
+            <td>{{ log.category }}</td>
+
+            <td>
+
+                <span class="log-level level-{{ log.level|lower }}">
+
+                    {{ log.level }}
+
+                </span>
+
+            </td>
+
+            <td>{{ log.message }}</td>
+
+        </tr>
+
+        {% endfor %}
+
+    </tbody>
+
+</table>
+
+{% else %}
+
+<div class="empty-state">
+
+    <h3>No Logs Available</h3>
+
+    <p>
+
+        The SIEM has not recorded any log entries yet.
+
+    </p>
+
+</div>
+
+{% endif %}
+
+<div class="page-actions">
+
+    <a href="{{ url_for('dashboard.index') }}" class="button">
+
+        ← Back to Dashboard
+
+    </a>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {% block title %}
+            CyberShield Dashboard
+        {% endblock %}
+    </title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <script defer
+            src="{{ url_for('static', filename='js/dashboard.js') }}">
+    </script>
+
+</head>
+
+<body>
+
+    <body>
+
+<!-- ===========================
+        SIDEBAR
+=========================== -->
+
+<div class="sidebar">
+
+    <div class="sidebar-logo">
+
+        <h2>🛡 CyberShield</h2>
+
+        <p>SIEM Platform</p>
+
+    </div>
+
+    <ul class="sidebar-menu">
+
+        <li>
+            <a href="{{ url_for('dashboard.index') }}">
+                <span>🏠</span>
+                Dashboard
+            </a>
+        </li>
+
+        <li>
+            <a href="{{ url_for('dashboard.alerts') }}">
+                <span>🚨</span>
+                Alerts
+            </a>
+        </li>
+
+        <li>
+            <a href="{{ url_for('dashboard.incidents') }}">
+                <span>📂</span>
+                Incidents
+            </a>
+        </li>
+
+        <li>
+            <a href="{{ url_for('dashboard.logs') }}">
+                <span>📜</span>
+                Logs
+            </a>
+        </li>
+
+        <li>
+            <a href="{{ url_for('dashboard.reports') }}">
+                <span>📊</span>
+                Reports
+            </a>
+        </li>
+
+        <li>
+            <a href="#">
+                <span>🌍</span>
+                Threat Map
+            </a>
+        </li>
+
+        <li>
+            <a href="#">
+                <span>💻</span>
+                Live Terminal
+            </a>
+        </li>
+
+        <li>
+            <a href="#">
+                <span>⚙</span>
+                Settings
+            </a>
+        </li>
+
+    </ul>
+
+
+
+    
+    <div class="sidebar-status">
+
+        <h4>System Status</h4>
+
+        <p>
+            <span class="live-dot"></span>
+            Collector Online
+        </p>
+
+        <p>
+            <span class="live-dot"></span>
+            SIEM Running
+        </p>
+
+        <p>Version 2.0</p>
+
+    </div>
+
+</div>
+
+
+<!-- ===========================
+        MAIN CONTENT
+=========================== -->
+
+<div class="main-content">
+
+    
+
+    <!-- =======================
+            TOPBAR
+    ======================== -->
+
+    <header class="topbar">
+
+        <div class="topbar-left">
+
+            <input
+                type="text"
+                placeholder="Search alerts, logs, IPs..."
+                class="search-box">
+
+        </div>
+
+        <div class="topbar-right">
+
+            <div class="notification">
+
+                🔔
+
+                <span class="notification-count">
+
+                    5
+
+                </span>
+
+            </div>
+
+            <div class="user-profile">
+
+                <img src="https://ui-avatars.com/api/?name=CyberShield&background=0f172a&color=38bdf8"
+                     alt="User">
+
+                <div>
+
+                    <strong>Administrator</strong>
+
+                    <small>CyberShield SOC</small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- =======================
+            PAGE CONTENT
+    ======================== -->
+
+    <div class="page-content">
+
+        {% block content %}
+        {% endblock %}
+
+    </div>
+
+
+    <!-- =======================
+            FOOTER
+    ======================== -->
+
+    <footer>
+
+        <p>
+
+            CyberShield SIEM |
+            Defensive Cybersecurity Project
+
+        </p>
+
+        <div class="sidebar-status">
+
+        <h4>System Status</h4>
+
+        <p>
+            <span class="live-dot"></span>
+            Collector Online
+        </p>
+
+        <p>
+            <span class="live-dot"></span>
+            SIEM Running
+        </p>
+
+        <p>Version 2.0</p>
+
+    </div>
+
+</div>
+
+    </footer>
+
+</div>
+
+
+<!-- Mouse Glow -->
+
+<!-- Animated Background -->
+
+<div class="cyber-background">
+
+    <div class="grid"></div>
+
+    <div class="particles">
+
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+
+    </div>
+
+</div>
+
+
+
+
+
+</body>
+ 
+</html>

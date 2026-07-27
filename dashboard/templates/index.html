@@ -1,0 +1,263 @@
+{% extends "base.html" %}
+
+{% block title %}
+CyberShield Dashboard
+{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-header">
+
+    <h2>CyberShield Security Dashboard</h2>
+
+    <p>
+        Monitor alerts, incidents, logs and overall SIEM activity
+        in real time.
+    </p>
+
+</section>
+
+<section class="statistics">
+
+    <div class="card">
+
+        <h3>Total Alerts</h3>
+
+        <h1>{{ overview.alerts.total_alerts }}</h1>
+
+    </div>
+
+    <div class="card">
+
+        <h3>Total Incidents</h3>
+
+        <h1>{{ overview.incidents.total_incidents }}</h1>
+
+    </div>
+
+    <div class="card">
+
+        <h3>Total Logs</h3>
+
+        <h1>{{ overview.logs.total_logs }}</h1>
+<div class="statistics">
+
+    <div class="card">
+
+        <h3>Total Events</h3>
+
+        <h1 class="counter" data-target="15421">0</h1>
+
+        <div class="trend up">
+            ▲ +12% Today
+        </div>
+
+    </div>
+
+    <div class="card">
+
+        <h3>Active Alerts</h3>
+
+        <h1 class="counter" data-target="92">0</h1>
+
+        <div class="trend down">
+            ▼ -4% Today
+        </div>
+
+    </div>
+
+    <div class="card">
+
+        <h3>Critical Incidents</h3>
+
+        <h1 class="counter" data-target="14">0</h1>
+
+        <div class="trend neutral">
+            ● No Change
+        </div>
+
+    </div>
+
+    <div class="card">
+
+        <h3>Threat Score</h3>
+
+        <h1 class="counter" data-target="81">0</h1>
+
+        <div class="trend up">
+            ▲ Secure
+        </div>
+
+    </div>
+
+</div>
+    </div>
+
+</section>
+
+<section class="quick-links">
+
+    <h2>Navigation</h2>
+
+    <div class="button-group">
+
+        <a href="{{ url_for('dashboard.alerts') }}" class="button">
+            View Alerts
+        </a>
+
+        <a href="{{ url_for('dashboard.incidents') }}" class="button">
+            View Incidents
+        </a>
+
+        <a href="{{ url_for('dashboard.logs') }}" class="button">
+            View Logs
+        </a>
+
+        <a href="{{ url_for('dashboard.reports') }}" class="button">
+            View Reports
+        </a>
+
+    </div>
+
+</section>
+
+<section class="system-health">
+
+    <h2>System Status</h2>
+
+    <table>
+
+        <tr>
+
+            <th>Component</th>
+
+            <th>Status</th>
+
+        </tr>
+
+        <tr>
+
+            <td>Detection Engine</td>
+
+            <td>🟢 Online</td>
+
+        </tr>
+
+        <tr>
+
+            <td>Response Engine</td>
+
+            <td>🟢 Online</td>
+
+        </tr>
+
+        <tr>
+
+            <td>SIEM Engine</td>
+
+            <td>🟢 Online</td>
+
+        </tr>
+
+        <tr>
+
+            <td>Dashboard</td>
+
+            <td>🟢 Running</td>
+
+        </tr>
+
+    </table>
+
+</section>
+
+{% endblock %}
+<!-- =====================================================
+                LIVE SERVICE STATUS
+===================================================== -->
+
+<section class="service-status">
+
+    <h2>🛡 CyberShield Services</h2>
+
+    <div class="service-grid">
+
+        <div class="service-card">
+
+            <div class="status-dot online"></div>
+
+            <h4>SIEM Engine</h4>
+
+            <p>Running</p>
+
+        </div>
+
+        <div class="service-card">
+
+            <div class="status-dot online"></div>
+
+            <h4>Event Collector</h4>
+
+            <p>Running</p>
+
+        </div>
+
+        <div class="service-card">
+
+            <div class="status-dot online"></div>
+
+            <h4>Correlation Engine</h4>
+
+            <p>Running</p>
+
+        </div>
+
+        <div class="service-card">
+
+            <div class="status-dot online"></div>
+
+            <h4>Detection Engine</h4>
+
+            <p>Running</p>
+
+        </div>
+
+        <div class="service-card">
+
+            <div class="status-dot online"></div>
+
+            <h4>SQLite Database</h4>
+
+            <p>Connected</p>
+
+        </div>
+
+        <div class="service-card">
+
+            <div class="status-dot online"></div>
+
+            <h4>Dashboard API</h4>
+
+            <p>Healthy</p>
+
+        </div>
+
+    </div>
+
+    <section class="dashboard-footer-status">
+
+    <div class="sync-icon">
+        🔄
+    </div>
+
+    <span>
+
+        Last Updated:
+
+        <span id="lastUpdated"></span>
+
+    </span>
+
+</section>
+
+</section>
